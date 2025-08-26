@@ -1,5 +1,6 @@
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { Post } from '../../post/entities/post.entity';
+import { comment } from 'src/comment/enitties/comment.entity';
 
 @ObjectType()
 export class User {
@@ -14,4 +15,8 @@ export class User {
 
   @Field(() => [Post], { nullable: true })
   posts?: Post[];
+
+  @Field(() => [comment], { nullable: 'itemsAndList' })
+  comments?: comment[];
+  
 }

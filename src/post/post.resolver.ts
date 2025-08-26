@@ -3,7 +3,7 @@ import { PostService } from './post.service';
 import { Post } from './entities/post.entity';
 import { CreatePostInput } from './dto/create-post.input';
 
-@Resolver()
+@Resolver(() => Post)
 export class PostResolver {
     constructor(private postService: PostService) { }
 

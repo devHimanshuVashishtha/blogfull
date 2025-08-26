@@ -28,6 +28,7 @@ type User {
   name: String!
   email: String!
   posts: [Post!]
+  comments: [comment]
 }
 
 type Query {
