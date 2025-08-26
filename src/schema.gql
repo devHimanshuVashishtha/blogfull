@@ -2,11 +2,25 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type comment {
+  id: Int!
+  content: String!
+  createdAt: DateTime!
+  author: User!
+  post: Post!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
 type Post {
   id: Int!
   title: String!
   content: String!
   author: User!
+  comments: [comment]
 }
 
 type User {
@@ -17,16 +31,25 @@ type User {
 }
 
 type Query {
+  comments(id: Int!): [comment!]!
   users: [User!]!
   user(id: Int!): User!
-  posts(id: Int!): [Post!]!
+  posts: [Post!]!
+  post(id: Int!): Post
 }
 
 type Mutation {
+  createComment(CreateCommentInput: CreateCommentInput!): comment!
   createUser(createUserInput: CreateUserInput!): User!
   updateUser(updateUserInput: UpdateUserInput!): User!
   removeUser(id: Int!): User!
   createPost(createPostInput: CreatePostInput!): Post!
+}
+
+input CreateCommentInput {
+  content: String!
+  authorId: Int!
+  postId: Int!
 }
 
 input CreateUserInput {

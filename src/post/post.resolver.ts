@@ -1,6 +1,6 @@
 import { Args, Mutation, Resolver, Query, Int } from '@nestjs/graphql';
 import { PostService } from './post.service';
-import { Post } from './entities/post.entity'; 
+import { Post } from './entities/post.entity';
 import { CreatePostInput } from './dto/create-post.input';
 
 @Resolver()
@@ -17,9 +17,9 @@ export class PostResolver {
         return this.postService.findAll()
     }
 
-    @Query(() => [Post], { name: 'posts' })
+    @Query(() => Post, { name: 'post', nullable: true })
     findOne(@Args('id', { type: () => Int }) id: number) {
-        return this.postService.findOne(id)
+        return this.postService.findOne(id);
     }
 
 

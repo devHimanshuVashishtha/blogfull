@@ -42,9 +42,16 @@ export class UserService {
     }
 
     async remove(id: number) {
+        await this.prisma.comment.deleteMany({
+            where: { authorId: id },
+        });
+        await this.prisma.post.deleteMany({
+            where: { authorId: id },
+        });
         return this.prisma.user.delete({
-            where: { id }
-        })
+            where: { id },
+        });
+
 
     }
 }

@@ -13,7 +13,6 @@ export class CreatePostInput {
     content: string;
 
     @Field(() => Int)
-    
     authorId: number;
 
 }

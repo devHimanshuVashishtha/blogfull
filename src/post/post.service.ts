@@ -35,6 +35,16 @@ export class PostService {
     }
 
     findOne(id: number) {
-        return this.prisma.post.findUnique({ where: { id }, include: { author: true } })
+        return this.prisma.post.findUnique({
+            where: { id },
+            include: {
+                author: true,
+                comments: {
+                    include: {
+                        author: true,
+                    },
+                },
+            },
+        });
     }
 }
