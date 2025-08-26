@@ -4,6 +4,7 @@ import { UserService } from './user.service';
 import { CreateUserInput } from './dto/create-user.input';
 import { BadRequestException } from '@nestjs/common';
 import { Post } from 'src/post/entities/post.entity';
+import { UpdateUserInput } from './dto/update-user.input';
 
 
 @Resolver(() => User)
@@ -28,9 +29,16 @@ export class UserResolver {
     }
 
     @ResolveField(() => [Post], { nullable: true })
-    async posts(@Parent() user: User)
-    {return this.userService.getPosts(user.id)}
+    async posts(@Parent() user: User) { return this.userService.getPosts(user.id) }
 
 
+    @Mutation(() => User)
+    updateUser(@Args('updateUserInput') updateUserInput: UpdateUserInput) {
+        return this.userService.update(updateUserInput.id, updateUserInput)
+    }
 
+    @Mutation(() => User)
+    removeUser(@Args('id', { type: () => Int }) id: number) {
+        return this.userService.remove(id)
+    }
 }
